@@ -37,7 +37,7 @@ const roles = Object.entries(catalog).flatMap(([category, names]) => names.map((
     return { id: `${category}-${name}`, name, category, description: descriptionFor(name, category), skills, level: profile.level || (index % 3 === 0 ? 'Entry level' : index % 3 === 1 ? 'Mid level' : 'Senior level'), salary: profile.salary || (index % 3 === 0 ? '$58k – $92k' : index % 3 === 1 ? '$76k – $122k' : '$98k – $156k'), icon: icons[index % icons.length], ...profile };
 }));
 
-const state = { query: '', category: 'All', level: 'All', saved: JSON.parse(localStorage.getItem('careermatch-saved') || '[]'), compared: [], selectedRole: 'Mechanical Design Engineer', profileSkills: new Set(['AutoCAD', 'SolidWorks', 'Excel', 'Engineering']), calculated: false, activeSkillGroup: 'Technical skills', skillQuery: '' };
+const state = { query: '', category: 'All', level: 'All', saved: JSON.parse(localStorage.getItem('careermatch-saved') || '[]'), compared: [], selectedRole: 'Mechanical Design Engineer', selectedRoleId: roles.find((role) => role.name === 'Mechanical Design Engineer')?.id, profileSkills: new Set(['AutoCAD', 'SolidWorks', 'Excel', 'Engineering']), calculated: false, activeSkillGroup: 'Technical skills', skillQuery: '' };
 const $ = (selector) => document.querySelector(selector);
 const roleGrid = $('#role-grid');
 
@@ -53,7 +53,7 @@ function renderRoles() {
     const visible = filteredRoles();
     $('#results-count').textContent = `${visible.length} curated roles${visible.length < roles.length ? ` · ${roles.length + 1200}+ in the full library` : ''}`;
     $('#empty-state').hidden = visible.length > 0;
-    roleGrid.innerHTML = visible.slice(0, 20).map((role) => `<article class="role-card"><div class="role-top"><span class="role-icon">${role.icon}</span><div class="card-actions"><button class="compare-role ${state.compared.includes(role.id) ? 'selected' : ''}" data-compare="${role.id}" title="Compare role">⇄</button><button class="save-role ${state.saved.includes(role.id) ? 'saved' : ''}" data-save="${role.id}" title="Save role">${state.saved.includes(role.id) ? '♥' : '♡'}</button></div></div><h3>${role.name}</h3><p>${role.description}</p><div class="role-tags"><span>${role.category}</span><span>${role.level}</span></div><div class="role-bottom"><span class="role-salary">${role.salary}<small>estimated range</small></span><button class="view-role" data-view="${role.id}">View profile ↗</button></div></article>`).join('');
+    roleGrid.innerHTML = visible.map((role) => `<article class="role-card"><div class="role-top"><span class="role-icon">${role.icon}</span><div class="card-actions"><button class="compare-role ${state.compared.includes(role.id) ? 'selected' : ''}" data-compare="${role.id}" title="Compare role">⇄</button><button class="save-role ${state.saved.includes(role.id) ? 'saved' : ''}" data-save="${role.id}" title="Save role">${state.saved.includes(role.id) ? '♥' : '♡'}</button></div></div><h3>${role.name}</h3><p>${role.description}</p><div class="role-tags"><span>${role.category}</span><span>${role.level}</span></div><div class="role-bottom"><span class="role-salary">${role.salary}<small>estimated range</small></span><button class="view-role" data-view="${role.id}">View profile ↗</button></div></article>`).join('');
     roleGrid.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => openRole(button.dataset.view)));
     roleGrid.querySelectorAll('[data-save]').forEach((button) => button.addEventListener('click', () => toggleSaved(button.dataset.save)));
     roleGrid.querySelectorAll('[data-compare]').forEach((button) => button.addEventListener('click', () => toggleCompare(button.dataset.compare)));
@@ -65,19 +65,24 @@ function toggleCompare(id) { state.compared = state.compared.includes(id) ? stat
 function openRole(id) {
     const role = roles.find((item) => item.id === id);
     if (!role) return;
-    state.selectedRole = role.name; state.skillQuery = ''; $('#skill-search').value = ''; $('#target-role-name').textContent = role.name; renderSkillPicker();
+    state.selectedRole = role.name; state.selectedRoleId = role.id; state.skillQuery = ''; $('#skill-search').value = ''; $('#target-role-name').textContent = role.name; renderSkillPicker();
     const profile = coreProfiles[role.name] || role;
     $('#modal-content').innerHTML = `<p class="modal-kicker">${role.category} · ${role.level}</p><h2>${role.name}</h2><p class="modal-intro">${role.description} This profile explains the expectations, proof points, and progression behind the role.</p><div class="detail-grid"><div><h4>Overview</h4><p>${role.description}</p></div><div><h4>Required education</h4><p>${profile.education || "A relevant degree, diploma, or equivalent practical experience."}</p></div><div><h4>Responsibilities</h4><ul>${(profile.responsibilities || ['Plan and deliver role-specific work', 'Collaborate with cross-functional teams', 'Document decisions and improve outcomes']).map((item) => `<li>${item}</li>`).join('')}</ul></div><div><h4>Required skills</h4><p>${role.skills.join(' · ')}</p></div><div><h4>Certifications & projects</h4><p>Relevant certifications are optional. Build 2–3 projects that show your judgment and tools in practice.</p></div><div><h4>Career progression</h4><p>${profile.progression || `Associate → ${role.level} → Lead → Principal or people leadership`}</p></div></div><div class="modal-actions"><button class="btn btn-primary" id="modal-check">Check my match ↗</button><span class="text-link">${role.salary} estimated range</span></div>`;
     $('#role-modal').hidden = false; document.body.style.overflow = 'hidden'; $('#modal-check').addEventListener('click', () => { closeModal(); $('#eligibility').scrollIntoView({ behavior: 'smooth' }); });
 }
 function closeModal() { $('#role-modal').hidden = true; document.body.style.overflow = ''; }
 
-function selectedRoleSkills() { return [...new Set(roles.find((role) => role.name === state.selectedRole)?.skills || [])]; }
+function selectedRoleSkills() {
+    const role = roles.find((item) => item.id === state.selectedRoleId) || roles.find((item) => item.name === state.selectedRole);
+    return [...new Set(role?.skills || [])];
+}
 function renderSkillPicker() {
     const skills = selectedRoleSkills();
     const query = state.skillQuery.toLowerCase().trim();
     const visibleSkills = skills.filter((skill) => !query || skill.toLowerCase().includes(query));
-    $('#skill-picker').innerHTML = visibleSkills.map((skill) => `<button type="button" class="skill-option ${state.profileSkills.has(skill) ? 'selected' : ''}" data-skill="${skill}">${skill}</button>`).join('');
+    $('#skill-picker').innerHTML = visibleSkills.length
+        ? visibleSkills.map((skill) => `<button type="button" class="skill-option ${state.profileSkills.has(skill) ? 'selected' : ''}" data-skill="${skill}">${skill}</button>`).join('')
+        : '<p class="skill-picker-empty">No matching skills found.</p>';
     $('#skill-count').textContent = `${skills.filter((skill) => state.profileSkills.has(skill)).length} of ${skills.length} selected`;
     $('#skill-picker').setAttribute('aria-label', `${skills.length} skills available for ${state.selectedRole}`);
     $('#skill-picker').querySelectorAll('[data-skill]').forEach((button) => button.addEventListener('click', () => {
@@ -92,8 +97,8 @@ function clearAllSkills() { selectedRoleSkills().forEach((skill) => state.profil
 
 function calculateMatch(event) {
     if (event) event.preventDefault();
-    const role = roles.find((item) => item.name === state.selectedRole) || roles[0];
-    const needed = [...new Set(role.skills || [])];
+    const role = roles.find((item) => item.id === state.selectedRoleId) || roles.find((item) => item.name === state.selectedRole) || roles[0];
+    const needed = selectedRoleSkills();
     const have = needed.filter((skill) => state.profileSkills.has(skill));
     const missing = needed.filter((skill) => !state.profileSkills.has(skill));
     const education = $('#education').value === 'degree' || $('#education').value === 'masters' ? 92 : 65;

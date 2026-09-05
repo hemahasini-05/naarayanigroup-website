@@ -766,7 +766,7 @@ select {
 
 .card-actions {
     display: flex;
-    gap: .35rem
+    gap: .35rem;
 }
 
 .save-role,
@@ -978,7 +978,18 @@ select {
 .skill-picker {
     display: flex;
     flex-wrap: wrap;
-    gap: .35rem
+    align-content: flex-start;
+    gap: .35rem;
+    max-height: 14rem;
+    overflow-y: auto;
+    padding: .15rem;
+}
+
+.skill-picker-empty {
+    width: 100%;
+    margin: .25rem 0;
+    color: var(--muted);
+    font-size: .68rem
 }
 
 .skill-picker-tools {
