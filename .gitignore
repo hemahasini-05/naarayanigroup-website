@@ -1,0 +1,4 @@
+sharedStorage/
+__pycache__/
+*.pyc
+.vscode/

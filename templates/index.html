@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CareerMatch.com helps you explore professional paths, skills, responsibilities, and salary ranges.">
+  <title>CareerMatch.com | Find your next direction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <div class="background-grid"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="CareerMatch.com home"><span class="brand-mark">CM</span><span>Career<span
+            class="brand-accent">Match.com</span></span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#roles">Explore Roles</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav-actions"><button class="icon-button" id="open-search" aria-label="Open search">⌕</button><button
+          class="menu-button" id="menu-button" aria-label="Open menu">☰</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> CAREER DISCOVERY, REIMAGINED</div>
+        <h1>Find the right<br><em>career role</em> for you.</h1>
+        <p>Explore career opportunities, understand responsibilities, required skills, and discover where your interests
+          can take you.</p>
+        <div class="hero-actions"><a class="button primary" href="#roles">Explore Roles <span>→</span></a><a
+            class="text-link" href="#about">How it works <span>↗</span></a></div>
+        <div class="hero-proof">
+          <div class="avatar-stack"><i>J</i><i>M</i><i>A</i><i>+</i></div><span><strong>16+ career
+              paths</strong><br>mapped for your next move</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Career exploration dashboard preview">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-card role-preview-card">
+          <div class="card-kicker"><span class="status-dot"></span> ROLE SPOTLIGHT <span class="more">···</span></div>
+          <div class="role-icon large">✦</div>
+          <h3>AI Engineer</h3>
+          <p>Build intelligent systems that learn from data and improve products.</p>
+          <div class="tag-row"><span>Senior-level</span><span>$125k – $190k</span></div>
+          <div class="mini-metric"><span>Career fit</span><strong>92%</strong>
+            <div class="metric-bar"><i></i></div>
+          </div>
+        </div>
+        <div class="floating-card match-card"><span class="sparkle">✧</span>
+          <div><strong>Good match</strong><small>Based on your interests</small></div><b>92%</b>
+        </div>
+        <div class="floating-card path-card"><span class="path-icon">↗</span>
+          <div><strong>Your path</strong><small>Design → Product</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-strip" id="categories">
+      <div class="container">
+        <div class="section-label"><span>01</span>
+          <div><small>EXPLORE BY CATEGORY</small>
+            <h2>Find your field.</h2>
+          </div>
+          <p>Start broad, then go deeper. Your next direction is closer than you think.</p>
+        </div>
+        <div class="category-list"><button class="category-chip active" data-category="All"><span>✦</span>All
+            roles</button>{% for category in categories %}<button class="category-chip"
+            data-category="{{ category }}"><span>{{ loop.index | string | replace('1','◈') | replace('2','⌘') |
+              replace('3','✎') | replace('4','◆') | replace('5','◒') | replace('6','✦') | replace('7','✚') |
+              replace('8','✧') }}</span>{{ category }}</button>{% endfor %}</div>
+      </div>
+    </section>
+
+    <section class="roles-section container" id="roles">
+      <div class="roles-heading">
+        <div>
+          <div class="eyebrow dark"><span></span> CURATED CAREER PATHS</div>
+          <h2>Roles worth exploring.</h2>
+        </div>
+        <div class="search-wrap"><span>⌕</span><input id="role-search" type="search"
+            placeholder="Search roles, skills, categories..." aria-label="Search roles"><kbd>/</kbd></div>
+      </div>
+      <div class="results-meta"><span id="result-count">{{ roles|length }} roles</span>
+        <div class="view-toggle"><button class="selected" aria-label="Grid view">▦</button><button
+            aria-label="List view">☷</button></div>
+      </div>
+      <div class="role-grid" id="role-grid">{% for role in roles %}<article class="role-card"
+          data-category="{{ role.category }}"
+          data-search="{{ (role.title ~ ' ' ~ role.category ~ ' ' ~ role.level ~ ' ' ~ role.skills|join(' '))|lower }}">
+          <div class="role-card-top">
+            <div class="role-icon">{{ role.icon }}</div><button class="save-button"
+              aria-label="Save {{ role.title }}">♡</button>
+          </div><span class="role-category">{{ role.category }}</span>
+          <h3>{{ role.title }}</h3>
+          <p>{{ role.description }}</p>
+          <div class="role-meta"><span>◷ {{ role.level }}</span><span>◈ {{ role.salary }}</span></div>
+          <div class="skill-row">{% for skill in role.skills %}<span>{{ skill }}</span>{% endfor %}</div><button
+            class="view-role" data-role-index="{{ loop.index0 }}">View Role <span>↗</span></button>
+        </article>{% endfor %}</div>
+      <div class="empty-state" id="empty-state" hidden><span>⌕</span>
+        <h3>No roles found</h3>
+        <p>Try another title, skill, category, or experience level.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-inner">
+        <div>
+          <div class="eyebrow"><span></span> A CLEARER WAY FORWARD</div>
+          <h2>Careers are not<br><em>one-size-fits-all.</em></h2>
+        </div>
+        <p>CareerMatch.com gives you the context to make confident decisions. Compare paths, understand the work, and
+          find roles that make sense for the future you want to build.</p><a class="text-link" href="#roles">Explore all
+          roles <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand" href="/"><span class="brand-mark">CM</span><span>Career<span
+            class="brand-accent">Match.com</span></span></a>
+      <p>Explore careers. Build your future.</p>
+      <div class="footer-links"><a href="#about">About</a><a href="#roles">Careers</a><a
+          href="mailto:hello@careermatch.com">Contact</a><a href="#">Privacy</a></div>
+      <div class="social-links"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X">𝕏</a><a href="#"
+          aria-label="Instagram">◎</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2025 CareerMatch.com</span><span>Made for the curious.</span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="role-modal" hidden>
+    <div class="role-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close"
+        id="modal-close" aria-label="Close role details">×</button>
+      <div class="modal-header">
+        <div class="role-icon large" id="modal-icon">✦</div>
+        <div><span class="role-category" id="modal-category">Technology</span>
+          <h2 id="modal-title">Role title</h2>
+          <div class="role-meta"><span id="modal-level">◷ Mid-level</span><span id="modal-salary">◈ $90k</span></div>
+        </div>
+      </div>
+      <p id="modal-overview" class="modal-overview"></p>
+      <div class="modal-content">
+        <div>
+          <h4>Key responsibilities</h4>
+          <ul id="modal-responsibilities"></ul>
+        </div>
+        <div>
+          <h4>Required skills</h4>
+          <div class="skill-row" id="modal-skills"></div>
+        </div>
+        <div>
+          <h4>Preferred qualifications</h4>
+          <p id="modal-qualifications"></p>
+        </div>
+        <div>
+          <h4>Entry-level requirements</h4>
+          <p id="modal-entry"></p>
+        </div>
+        <div>
+          <h4>Career progression</h4>
+          <p id="modal-progression"></p>
+        </div>
+        <div>
+          <h4>Related roles</h4>
+          <p id="modal-related"></p>
+        </div>
+      </div><button class="button primary save-role" id="save-role">♡ <span>Save Role</span></button>
+    </div>
+  </div>
+  <script>window.roles = {{ roles | tojson }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>
