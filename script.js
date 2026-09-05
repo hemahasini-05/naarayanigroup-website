@@ -65,12 +65,35 @@ function toggleCompare(id) { state.compared = state.compared.includes(id) ? stat
 function openRole(id) {
     const role = roles.find((item) => item.id === id);
     if (!role) return;
-    state.selectedRole = role.name; state.selectedRoleId = role.id; state.skillQuery = ''; $('#skill-search').value = ''; $('#target-role-name').textContent = role.name; renderSkillPicker();
+    switchRole(role);
     const profile = coreProfiles[role.name] || role;
     $('#modal-content').innerHTML = `<p class="modal-kicker">${role.category} · ${role.level}</p><h2>${role.name}</h2><p class="modal-intro">${role.description} This profile explains the expectations, proof points, and progression behind the role.</p><div class="detail-grid"><div><h4>Overview</h4><p>${role.description}</p></div><div><h4>Required education</h4><p>${profile.education || "A relevant degree, diploma, or equivalent practical experience."}</p></div><div><h4>Responsibilities</h4><ul>${(profile.responsibilities || ['Plan and deliver role-specific work', 'Collaborate with cross-functional teams', 'Document decisions and improve outcomes']).map((item) => `<li>${item}</li>`).join('')}</ul></div><div><h4>Required skills</h4><p>${role.skills.join(' · ')}</p></div><div><h4>Certifications & projects</h4><p>Relevant certifications are optional. Build 2–3 projects that show your judgment and tools in practice.</p></div><div><h4>Career progression</h4><p>${profile.progression || `Associate → ${role.level} → Lead → Principal or people leadership`}</p></div></div><div class="modal-actions"><button class="btn btn-primary" id="modal-check">Check my match ↗</button><span class="text-link">${role.salary} estimated range</span></div>`;
     $('#role-modal').hidden = false; document.body.style.overflow = 'hidden'; $('#modal-check').addEventListener('click', () => { closeModal(); $('#eligibility').scrollIntoView({ behavior: 'smooth' }); });
 }
 function closeModal() { $('#role-modal').hidden = true; document.body.style.overflow = ''; }
+
+function switchRole(role) {
+    state.selectedRole = role.name;
+    state.selectedRoleId = role.id;
+    state.profileSkills = new Set();
+    state.skillQuery = '';
+    state.calculated = false;
+    $('#skill-search').value = '';
+    $('#target-role-name').textContent = role.name;
+    $('#score-value').textContent = '0';
+    $('#score-circle').style.background = 'conic-gradient(var(--cyan) 0deg, rgba(109,226,238,.08) 0deg)';
+    $('#score-status').textContent = 'Complete your profile';
+    $('#score-copy').textContent = 'Your estimate will appear here after you calculate a role match.';
+    ['education-score', 'technical-score', 'tools-score', 'experience-score', 'projects-score'].forEach((id) => {
+        $(`#${id}`).textContent = '—';
+        $(`#${id}`).closest('div').querySelector('em').style.width = '0%';
+    });
+    $('#have-skills').innerHTML = '<li>Complete your profile to see matches</li>';
+    $('#need-skills').innerHTML = '<li>Run the eligibility check to find gaps</li>';
+    $('#roadmap-progress').textContent = '0%';
+    $('#timeline').classList.remove('ready');
+    renderSkillPicker();
+}
 
 function selectedRoleSkills() {
     const role = roles.find((item) => item.id === state.selectedRoleId) || roles.find((item) => item.name === state.selectedRole);
