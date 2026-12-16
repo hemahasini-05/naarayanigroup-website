@@ -212,6 +212,128 @@
   }
 }
 
+/* Clearer contact details and restrained, premium motion */
+.contact-section .section{
+  scroll-margin-top:100px;
+}
+.contact-copy h2{
+  font-size:clamp(44px,5.4vw,74px);
+}
+.contact-copy>p:not(.section-label){
+  max-width:42ch;
+  color:#52647A;
+  font-size:clamp(16px,1.35vw,19px);
+  line-height:1.8;
+}
+.contact-details{
+  gap:20px;
+}
+.contact-details article{
+  padding:clamp(24px,3vw,34px);
+  box-shadow:0 12px 30px rgba(8,38,74,.045);
+  transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
+}
+.contact-details article:hover{
+  transform:translateY(-4px);
+  border-color:rgba(213,160,43,.5);
+  box-shadow:0 18px 38px rgba(8,38,74,.09);
+}
+.contact-details article>span{
+  font-size:11px;
+  letter-spacing:.14em;
+}
+.contact-details article p{
+  min-height:0;
+  margin:16px 0 20px;
+  color:#42546A;
+  font-size:clamp(15px,1.15vw,17px);
+  line-height:1.8;
+}
+.contact-details article a{
+  width:fit-content;
+  margin:10px 0;
+  font-size:clamp(15px,1.1vw,17px);
+  font-weight:700;
+  line-height:1.5;
+}
+.contact-details article .directions{
+  margin-top:18px;
+  font-size:13px;
+}
+.contact-form{
+  padding:clamp(24px,3vw,38px);
+  box-shadow:0 16px 40px rgba(8,38,74,.06);
+}
+.contact-form label{
+  margin-bottom:18px;
+  color:#354960;
+  font-size:12px;
+  letter-spacing:.04em;
+}
+.contact-form input,
+.contact-form textarea{
+  min-height:50px;
+  padding:14px 15px;
+  font-size:16px;
+  line-height:1.5;
+}
+.contact-form textarea{
+  min-height:130px;
+}
+.contact-form .button{
+  min-height:56px;
+}
+.contact-form .form-status{
+  font-size:14px;
+  line-height:1.6;
+}
+.reveal{
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.25,1);
+}
+.business-card:hover,
+.project-tile:hover,
+.leader:hover{
+  transition-duration:.4s;
+}
+.hero-media{
+  animation-duration:20s;
+}
+.hiring-button,
+.hero-hiring,
+.hiring-banner-button{
+  animation-duration:4s;
+}
+.hiring-button:before{
+  animation-duration:6s;
+}
+@media(max-width:1050px){
+  .contact-details article p{
+    font-size:16px;
+  }
+}
+@media(max-width:760px){
+  .contact-layout{
+    gap:25px;
+  }
+  .contact-copy h2{
+    font-size:clamp(42px,11vw,58px);
+  }
+  .contact-copy>p:not(.section-label){
+    font-size:16px;
+  }
+  .contact-details article p{
+    font-size:16px;
+  }
+  .contact-details article a{
+    font-size:16px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-details article{
+    transition:none;
+  }
+}
+
 .hiring-banner{
   background:#fff;
   border-bottom:1px solid var(--line);
