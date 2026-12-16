@@ -5,9 +5,49 @@ const nav = document.querySelector('.main-nav');
 const progress = document.querySelector('.scroll-progress');
 const backTop = document.querySelector('.back-top');
 
-window.addEventListener('load', () => {
-  setTimeout(() => document.querySelector('.loader')?.classList.add('is-done'), reducedMotion ? 0 : 900);
-});
+const intro = document.querySelector('#brand-intro');
+const introLogo = document.querySelector('#intro-logo');
+const introSkip = document.querySelector('#intro-skip');
+const introSessionKey = 'naarayani-brand-intro-played';
+// Keep the intro disabled until the supplied official logo asset is added.
+const officialTruckLogo = '';
+
+function finishIntro(skipped = false) {
+  if (!intro || intro.hidden) return;
+  if (skipped) intro.classList.add('is-skipping');
+  window.setTimeout(() => {
+    intro.hidden = true;
+    intro.setAttribute('aria-hidden', 'true');
+  }, skipped ? 460 : 750);
+}
+
+function startIntro() {
+  if (!intro || !introLogo || !officialTruckLogo || reducedMotion) return;
+  let hasPlayed;
+  try {
+    hasPlayed = sessionStorage.getItem(introSessionKey) === 'true';
+  } catch {
+    hasPlayed = false;
+  }
+  if (hasPlayed) return;
+
+  const logoPreload = new Image();
+  logoPreload.onload = () => {
+    introLogo.src = logoPreload.src;
+    intro.hidden = false;
+    intro.setAttribute('aria-hidden', 'false');
+    try {
+      sessionStorage.setItem(introSessionKey, 'true');
+    } catch {
+      // Session storage may be unavailable in restricted browsing contexts.
+    }
+    window.setTimeout(() => finishIntro(), 3250);
+  };
+  logoPreload.src = officialTruckLogo;
+}
+
+introSkip?.addEventListener('click', () => finishIntro(true));
+window.addEventListener('DOMContentLoaded', startIntro, { once: true });
 
 menuButton.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
