@@ -189,6 +189,27 @@
   .hero-hiring{
     margin-top:4px;
   }
+  .company-card,
+  .company-main,
+  .company-details,
+  .three-pillars,
+  .mine-stats,
+  .operating-flow,
+  .career-form,
+  .contact-form{
+    min-width:0;
+  }
+  .three-pillars{
+    grid-template-columns:1fr;
+  }
+  .mine-stats{
+    width:100%;
+  }
+  .contact-details article p,
+  .company-details p,
+  .company-details li{
+    overflow-wrap:anywhere;
+  }
 }
 
 .hiring-banner{
