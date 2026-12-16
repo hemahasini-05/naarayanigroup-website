@@ -1,330 +1,217 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CareerMatch.com | Find the career you're built for</title>
-    <meta name="description"
-        content="CareerMatch helps you discover roles, close skill gaps, and measure your estimated profile match." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08264A">
+  <meta name="description" content="Naarayani Group — diversified industrial strength across mining, metals, infrastructure and manufacturing.">
+  <title>Naarayani Group | Building Industrial Strength</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-    <div class="ambient ambient-a"></div>
-    <div class="ambient ambient-b"></div>
-    <header class="site-header">
-        <div class="container nav-wrap">
-            <a class="brand" href="#home" aria-label="CareerMatch.com home"><span
-                    class="brand-mark">CM</span><span>Career<span>Match.com</span></span></a>
-            <nav class="main-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#explore">Explore
-                    Roles</a><a href="#categories">Career Categories</a><a href="#skills">Skill Explorer</a><a
-                    href="#eligibility">Eligibility Checker</a><a href="#roadmap">Career Roadmap</a><a
-                    href="#about">About</a></nav>
-            <a class="nav-action" href="#eligibility">Check My Eligibility <b>↗</b></a><button class="nav-toggle"
-                aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-        </div>
-    </header>
-
-    <main id="home">
-        <section class="hero container">
-            <div class="hero-copy">
-                <p class="eyebrow"><i></i> The career clarity platform</p>
-                <h1>Find the career<br />you're <em>built for.</em></h1>
-                <p class="hero-lead">Explore careers, discover the skills employers expect, and measure how ready you
-                    are for your dream role.</p>
-                <div class="hero-actions"><a class="btn btn-primary" href="#explore">Explore careers <b>↗</b></a><a
-                        class="btn btn-ghost" href="#eligibility">Check my eligibility <b>◌</b></a></div>
-                <div class="hero-proof"><span
-                        class="avatars"><i>AK</i><i>MS</i><i>JR</i><i>+</i></span><span><strong>12,000+</strong> people
-                        exploring their next move</span></div>
-            </div>
-            <div class="career-radar" aria-label="Career match illustration">
-                <div class="radar-grid"><span></span><span></span><span></span></div>
-                <div class="radar-ring ring-one"></div>
-                <div class="radar-ring ring-two"></div>
-                <div class="radar-ring ring-three"></div>
-                <div class="radar-pulse"></div>
-                <div class="radar-core"><span>YOUR</span><strong>MATCH</strong><small>starts here</small></div>
-                <div class="radar-tag tag-one"><span class="tag-icon cyan">⌘</span><span><small>Strong
-                            match</small><b>Software Engineer</b></span><em>84%</em></div>
-                <div class="radar-tag tag-two"><span class="tag-icon violet">✦</span><span><small>Explore
-                            next</small><b>Data Analyst</b></span><em>72%</em></div>
-                <div class="radar-label label-one">Skills <b>↗</b></div>
-                <div class="radar-label label-two">Interests <b>↗</b></div>
-            </div>
-        </section>
-
-        <section class="trust-bar">
-            <div class="container trust-inner"><span>Built for every path</span><b>IT & Software</b><b>Data &
-                    AI</b><b>Engineering</b><b>Business</b><b>Design</b><b>Public Sector</b></div>
-        </section>
-
-        <section class="section" id="explore">
-            <div class="container">
-                <div class="section-header">
-                    <div>
-                        <p class="eyebrow"><i></i> Explore your options</p>
-                        <h2>Thousands of paths.<br /><em>One clearer next step.</em></h2>
-                    </div>
-                    <p class="section-description">Search role profiles across IT, engineering, business, creative,
-                        healthcare, and public-sector careers.</p>
-                </div>
-                <div class="explorer-panel">
-                    <div class="explorer-tools">
-                        <div class="search-box"><span>⌕</span><input id="role-search" type="search"
-                                placeholder="Search roles, skills, or tools..." aria-label="Search roles" /><kbd>/</kbd>
-                        </div><select id="industry-filter" aria-label="Filter by industry">
-                            <option value="All">All industries</option>
-                        </select><select id="level-filter" aria-label="Filter by experience">
-                            <option value="All">All levels</option>
-                            <option>Entry level</option>
-                            <option>Mid level</option>
-                            <option>Senior level</option>
-                        </select><button id="saved-filter" class="icon-button" title="Show saved roles">♡</button>
-                    </div>
-                    <div class="category-tabs" id="categories"><button class="category-tab active"
-                            data-category="All">All roles <small>1200+</small></button><button class="category-tab"
-                            data-category="IT & Software">IT & Software</button><button class="category-tab"
-                            data-category="Data & AI">Data & AI</button><button class="category-tab"
-                            data-category="Engineering">Engineering</button><button class="category-tab"
-                            data-category="Design & Creative">Design & Creative</button><button class="category-tab"
-                            data-category="Business & Management">Business & Management</button><button
-                            class="category-tab" data-category="Finance & Accounting">Finance &
-                            Accounting</button><button class="category-tab"
-                            data-category="Healthcare">Healthcare</button><button class="category-tab"
-                            data-category="Government">Government / Public Sector</button></div>
-                    <div class="results-row"><span id="results-count">20 curated roles</span><button
-                            class="compare-link" id="open-comparison">Compare selected <b>→</b></button></div>
-                    <div id="role-grid" class="role-grid"></div>
-                    <div id="empty-state" class="empty-state" hidden><strong>No roles match that
-                            search.</strong><span>Try a different keyword or reset your filters.</span></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section profile-section" id="eligibility">
-            <div class="container">
-                <div class="section-header compact">
-                    <div>
-                        <p class="eyebrow"><i></i> Your readiness dashboard</p>
-                        <h2>Turn your profile into a <em>clearer plan.</em></h2>
-                    </div>
-                    <p class="section-description">Choose a target role, tell us what you bring, and get an estimated
-                        profile-match score you can act on.</p>
-                </div>
-                <div class="profile-layout">
-                    <form id="profile-form" class="profile-card">
-                        <div class="card-heading">
-                            <div><span class="step-label">01 / Your profile</span>
-                                <h3>What are you bringing to the table?</h3>
-                            </div><span class="profile-badge">Private by design</span>
-                        </div>
-                        <div class="form-grid"><label>Highest qualification<select id="education">
-                                    <option value="degree">Bachelor's degree</option>
-                                    <option value="diploma">Diploma / Associate</option>
-                                    <option value="masters">Master's degree</option>
-                                    <option value="school">High school</option>
-                                </select></label><label>Degree / branch<input id="degree" value="Mechanical Engineering"
-                                    placeholder="e.g. Computer Science" /></label><label>Graduation year<input
-                                    id="graduation" type="number" value="2025" min="1950"
-                                    max="2100" /></label><label>Experience<select id="experience">
-                                    <option value="fresher">Fresher</option>
-                                    <option value="internship">Internship</option>
-                                    <option value="0-2">0–2 years</option>
-                                    <option value="2-5">2–5 years</option>
-                                    <option value="5+">5+ years</option>
-                                </select></label></div>
-                        <div class="field-block">
-                            <div class="field-title"><label>Skills you have</label><span id="skill-count">0
-                                    selected</span></div>
-                            <div class="skill-picker-tools">
-                                <label class="skill-search"><span class="sr-only">Search skills</span><input
-                                        id="skill-search" type="search" placeholder="Search skills..."
-                                        aria-label="Search skills" /></label>
-                                <div class="skill-picker-actions"><button type="button" id="select-all-skills"
-                                        class="subtle-button">Select all</button><button type="button"
-                                        id="clear-all-skills" class="subtle-button">Clear all</button></div>
-                            </div>
-                            <div id="skill-picker" class="skill-picker"></div>
-                        </div>
-                        <div class="form-grid"><label>Certifications<input id="certifications"
-                                    placeholder="e.g. CSWA, AWS Cloud Practitioner" /></label><label>Projects
-                                completed<input id="projects"
-                                    placeholder="e.g. Gearbox assembly, portfolio site" /></label></div>
-                        <div class="field-block">
-                            <div class="field-title"><label>Work preference</label></div>
-                            <div class="choice-row"><label><input type="radio" name="work" value="Remote" checked />
-                                    Remote</label><label><input type="radio" name="work" value="Hybrid" />
-                                    Hybrid</label><label><input type="radio" name="work" value="On-site" />
-                                    On-site</label></div>
-                        </div><button class="btn btn-primary calculate-button" type="submit">Calculate my match
-                            <b>↗</b></button>
-                    </form>
-                    <aside class="score-card">
-                        <div class="score-top"><span class="step-label">02 / Estimated match</span><button
-                                id="reset-profile" class="subtle-button">Reset</button></div>
-                        <div class="target-role"><span class="target-icon">◈</span>
-                            <div><small>Target role</small><strong id="target-role-name">Mechanical Design
-                                    Engineer</strong></div><button id="change-role">Change</button>
-                        </div>
-                        <div class="score-circle" id="score-circle">
-                            <div><strong id="score-value">0</strong><span>%</span><small>profile match</small></div>
-                        </div>
-                        <div class="score-status"><strong id="score-status">Complete your profile</strong>
-                            <p id="score-copy">Your estimate will appear here after you calculate a role match.</p>
-                        </div>
-                        <div class="score-breakdown">
-                            <div><span>Education match</span><b id="education-score">—</b><i><em
-                                        style="width:0%"></em></i></div>
-                            <div><span>Technical skills</span><b id="technical-score">—</b><i><em
-                                        style="width:0%"></em></i></div>
-                            <div><span>Tools & software</span><b id="tools-score">—</b><i><em style="width:0%"></em></i>
-                            </div>
-                            <div><span>Experience</span><b id="experience-score">—</b><i><em style="width:0%"></em></i>
-                            </div>
-                            <div><span>Projects & certs</span><b id="projects-score">—</b><i><em
-                                        style="width:0%"></em></i></div>
-                        </div>
-                        <p class="score-disclaimer">This is an estimated profile-match score, not a guarantee of
-                            employment.</p>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <section class="section results-section" id="roadmap">
-            <div class="container">
-                <div class="section-header compact">
-                    <div>
-                        <p class="eyebrow"><i></i> Your next move</p>
-                        <h2>Close the gap with <em>momentum.</em></h2>
-                    </div>
-                    <p class="section-description">Use your estimate as a starting point. Small, focused improvements
-                        compound into a stronger profile.</p>
-                </div>
-                <div class="insight-grid">
-                    <div class="insight-card gap-card">
-                        <div class="insight-heading">
-                            <div><span class="step-label">03 / Skill gap analysis</span>
-                                <h3>What to focus on next</h3>
-                            </div><span class="insight-icon">⌁</span>
-                        </div>
-                        <div class="gap-columns">
-                            <div>
-                                <h4><span class="have-dot">✓</span> You have</h4>
-                                <ul id="have-skills">
-                                    <li>Complete your profile to see matches</li>
-                                </ul>
-                            </div>
-                            <div>
-                                <h4><span class="need-dot">○</span> You need</h4>
-                                <ul id="need-skills">
-                                    <li>Run the eligibility check to find gaps</li>
-                                </ul>
-                            </div>
-                        </div><button class="btn btn-outline" id="build-roadmap">Build my skill roadmap
-                            <b>→</b></button>
-                    </div>
-                    <div class="insight-card roadmap-card">
-                        <div class="insight-heading">
-                            <div><span class="step-label">04 / Personalized roadmap</span>
-                                <h3>Your six-month runway</h3>
-                            </div><span class="roadmap-progress" id="roadmap-progress">0%</span>
-                        </div>
-                        <div class="timeline" id="timeline">
-                            <div class="timeline-item active"><span>01</span>
-                                <div><small>Start here</small><strong>Complete your profile</strong></div>
-                            </div>
-                            <div class="timeline-item"><span>02</span>
-                                <div><small>Month 1–2</small><strong>Build the core skills</strong></div>
-                            </div>
-                            <div class="timeline-item"><span>03</span>
-                                <div><small>Month 3–4</small><strong>Ship a proof-of-work project</strong></div>
-                            </div>
-                            <div class="timeline-item"><span>04</span>
-                                <div><small>Month 5–6</small><strong>Polish your portfolio & apply</strong></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section skills-section" id="skills">
-            <div class="container">
-                <div class="section-header compact">
-                    <div>
-                        <p class="eyebrow"><i></i> Skill explorer</p>
-                        <h2>Know what the market <em>keeps asking for.</em></h2>
-                    </div>
-                    <p class="section-description">Explore the building blocks behind modern roles, from technical depth
-                        to the human skills that make it useful.</p>
-                </div>
-                <div class="skill-columns">
-                    <div class="skill-library">
-                        <div class="library-tabs"><button class="library-tab active"
-                                data-skill-group="Technical skills">Technical skills</button><button class="library-tab"
-                                data-skill-group="Tools & software">Tools & software</button><button class="library-tab"
-                                data-skill-group="Soft skills">Soft skills</button></div>
-                        <div id="skill-library-list" class="library-list"></div>
-                    </div>
-                    <div class="market-card"><span class="market-kicker">In demand this month</span><strong>Cloud + data
-                            fluency</strong>
-                        <p>Roles that combine domain knowledge with practical data or cloud skills are showing the
-                            fastest growth across industries.</p>
-                        <div class="market-bars">
-                            <div><span>Data Analysis</span><i><em style="width:88%"></em></i><b>88%</b></div>
-                            <div><span>Cloud platforms</span><i><em style="width:74%"></em></i><b>74%</b></div>
-                            <div><span>Communication</span><i><em style="width:91%"></em></i><b>91%</b></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section comparison-section" id="comparison">
-            <div class="container">
-                <div class="section-header compact">
-                    <div>
-                        <p class="eyebrow"><i></i> Compare your shortlist</p>
-                        <h2>See your strongest <em>direction.</em></h2>
-                    </div>
-                    <p class="section-description">Select up to three roles from the explorer and compare your current
-                        profile against the requirements side by side.</p>
-                </div>
-                <div id="comparison-panel" class="comparison-panel">
-                    <div class="comparison-empty"><span>＋</span><strong>Select roles to compare</strong>
-                        <p>Use the compare control on any role card to build your shortlist.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <div class="modal-backdrop" id="role-modal" hidden>
-        <article class="role-modal" role="dialog" aria-modal="true" aria-label="Career role profile"><button
-                class="modal-close" id="modal-close" aria-label="Close role profile">×</button>
-            <div id="modal-content"></div>
-        </article>
+  <div class="loader" aria-hidden="true"><div class="loader-mark">NG</div><div class="loader-line"></div></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Naarayani Group home">
+        <span class="brand-mark">NG</span>
+        <span><strong>NAARAYANI</strong><small>GROUP</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#businesses">Businesses</a>
+        <a href="#companies">Group Companies</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="hiring-button" href="#careers"><span class="hiring-dot"></span> WE'RE HIRING</a>
+      </nav>
     </div>
-    <footer class="site-footer" id="about">
-        <div class="container footer-content">
-            <div><a class="brand" href="#home"><span
-                        class="brand-mark">CM</span><span>Career<span>Match.com</span></span></a>
-                <p>Discover your direction. Build your proof.</p>
-            </div>
-            <div class="footer-links"><a href="#about">About</a><a href="#explore">Careers</a><a
-                    href="#eligibility">Contact</a><a href="#about">Privacy</a><a href="#about">LinkedIn ↗</a></div>
-            <small>© <span id="year"></span> CareerMatch.com</small>
-        </div>
-    </footer>
-    <script src="script.js"></script>
-</body>
+  </header>
 
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" role="img" aria-label="Large-scale industrial mining operation"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <p class="eyebrow reveal"><span></span> Mining · Metals · Infrastructure · Manufacturing</p>
+        <h1 class="reveal">Building Industrial<br><em>Strength</em> for a<br>Growing Nation</h1>
+        <p class="hero-text reveal">Naarayani Group is a diversified industrial group delivering excellence across the mineral, infrastructure and manufacturing value chain.</p>
+        <div class="hero-actions reveal">
+          <a class="button button-gold" href="#businesses">Explore Our Businesses <span>→</span></a>
+          <a class="button button-ghost" href="#contact">Contact Us <span>↗</span></a>
+          <a class="button hero-hiring" href="#careers"><span class="hiring-dot"></span> WE'RE HIRING <span>→</span></a>
+        </div>
+      </div>
+      <div class="hero-index"><span>01</span><i></i><span>04</span></div>
+    </section>
+
+    <section class="stats" aria-label="Group highlights">
+      <div class="container stats-grid">
+        <article><strong data-count="2016">2016</strong><span>Group Foundation</span></article>
+        <article><strong data-prefix="₹" data-count="150" data-suffix="+ Cr">₹150+ Cr</strong><span>Annual Group Turnover</span></article>
+        <article><strong>4</strong><span>Core Industries</span></article>
+        <article><strong>4</strong><span>Regional Presence States</span></article>
+      </div>
+    </section>
+
+    <section class="hiring-banner" aria-label="Careers at Naarayani Group">
+      <div class="container hiring-banner-inner reveal">
+        <div>
+          <span>Careers</span>
+          <h2>Shape the future with us.</h2>
+        </div>
+        <a class="button hiring-banner-button" href="#careers"><span class="hiring-dot"></span> WE'RE HIRING <b>→</b></a>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="container split-layout">
+        <div class="about-copy reveal">
+          <p class="section-label">01 / About us</p>
+          <h2>Industrial capability.<br><em>Responsible growth.</em></h2>
+          <p class="lead">NAARAYANI GROUP is a diversified industrial group with business interests across mining, minerals, beneficiation, mineral trading, industrial and real estate development, pre-engineered buildings, roofing sheets and structural steel solutions.</p>
+          <p>With integrated capabilities, experienced professionals and a commitment to quality, safety and responsible growth, the group delivers reliable solutions across the industrial value chain.</p>
+          <div class="commitments">
+            <span>Quality</span><span>Safety</span><span>Sustainability</span><span>Responsible growth</span>
+          </div>
+        </div>
+        <div class="about-image reveal">
+          <img src="assets/quarry.jpg" alt="Marble quarry and excavator used in mining operations">
+          <div class="image-caption"><span>Integrated</span><strong>Industrial Value Chain</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section businesses-section" id="businesses">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div><p class="section-label">02 / Our businesses</p><h2>One group.<br><em>Nine capabilities.</em></h2></div>
+          <p>Integrated solutions across resource development, processing, infrastructure and manufacturing.</p>
+        </div>
+        <div class="business-grid">
+          <article class="business-card reveal"><span>01</span><div class="business-icon">⛏</div><h3>Iron Ore Mining</h3><p>High-grade extraction, advanced equipment, sustainable practices and reliable supply.</p><a href="#projects">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>02</span><div class="business-icon">◆</div><h3>Manganese Ore Mining</h3><p>Quality extraction, modern techniques, strict quality control and timely deliveries.</p><a href="#companies">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>03</span><div class="business-icon">▰</div><h3>Coal Trading & Supply</h3><p>Bulk sourcing, a wide supplier network and dependable logistics and delivery.</p><a href="#companies">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>04</span><div class="business-icon">◫</div><h3>Mineral Beneficiation</h3><p>Crushing, screening, quality improvement and mineral waste or dump recovery.</p><a href="#projects">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>05</span><div class="business-icon">▦</div><h3>Industrial Infrastructure</h3><p>Industrial plant construction, infrastructure development and turnkey execution.</p><a href="#companies">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>06</span><div class="business-icon">△</div><h3>Mining Development</h3><p>Mine planning and design, development, expansion and operational excellence.</p><a href="#companies">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>07</span><div class="business-icon">⌂</div><h3>PEB Manufacturing</h3><p>Custom pre-engineered systems and high-strength steel structures for fast installation.</p><a href="#companies">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>08</span><div class="business-icon">≋</div><h3>Roofing Sheets</h3><p>Color-coated roofing sheets using advanced roll-forming and durable profiles.</p><a href="#companies">View capability <b>→</b></a></article>
+          <article class="business-card reveal"><span>09</span><div class="business-icon">II</div><h3>Structural Steel</h3><p>Precision fabrication and custom steel solutions using quality raw materials.</p><a href="#companies">View capability <b>→</b></a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section strengths-section">
+      <div class="container">
+        <p class="section-label reveal">03 / Why Naarayani</p>
+        <div class="strength-grid">
+          <article class="reveal"><span>01</span><h3>Integrated Solutions</h3><p>End-to-end solutions across multiple industries.</p></article>
+          <article class="reveal"><span>02</span><h3>Quality Assurance</h3><p>Strict quality control and international standards.</p></article>
+          <article class="reveal"><span>03</span><h3>Experienced Team</h3><p>Skilled professionals with deep industry expertise.</p></article>
+          <article class="reveal"><span>04</span><h3>Advanced Technology</h3><p>Modern machinery and innovative solutions.</p></article>
+          <article class="reveal"><span>05</span><h3>Timely Delivery</h3><p>On-time project completion and commitment.</p></article>
+          <article class="reveal"><span>06</span><h3>Customer Commitment</h3><p>Customer satisfaction is our top priority.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section companies-section" id="companies">
+      <div class="container">
+        <div class="section-heading reveal"><div><p class="section-label">04 / Group companies</p><h2>Built to create<br><em>industrial value.</em></h2></div></div>
+        <div class="company-list">
+          <article class="company-card reveal"><div class="company-main"><span class="company-number">A</span><div><p>Mineral Resources · Trading · Beneficiation</p><h3>Naarayani Minerals & Resources Pvt Ltd</h3></div></div><div class="company-details"><p>Established to build integrated mineral-resource capabilities through sourcing, trading, beneficiation, resource development and value recovery.</p><ul><li>Iron ore, manganese and coal sourcing</li><li>Mine development and project coordination</li><li>Beneficiation and dump-value recovery</li><li>Mineral movement via Visakhapatnam Port</li></ul><div class="company-facts"><span><small>Formed</small>20 March 2020</span><span><small>Regional focus</small>Andhra Pradesh · Odisha</span></div></div></article>
+          <article class="company-card reveal"><div class="company-main"><span class="company-number">B</span><div><p>Real Estate · Industrial Land · Development</p><h3>Naarayanidevi Developers Pvt Ltd</h3></div></div><div class="company-details"><p>The company supports real-estate and industrial-development initiatives through land preparation, infrastructure readiness and coordinated execution.</p><div class="three-pillars"><span><b>Planning</b>Project coordination</span><span><b>Execution</b>Site readiness</span><span><b>Compliance</b>Statutory support</span></div></div></article>
+          <article class="company-card reveal"><div class="company-main"><span class="company-number">C</span><div><p>Open-Cast Mining · Beneficiation</p><h3>Shree Naarayani Mines & Minerals</h3></div></div><div class="company-details"><p>R. Chintavalasa, Rambhadrapuram, Vizianagaram, Andhra Pradesh. Open-cast manganese mining with an in-house beneficiation facility.</p><div class="mine-stats"><span><strong>100</strong><small>TPH Plant</small></span><span><strong>29.48</strong><small>Ha Forest Land</small></span><span><strong>0.5</strong><small>Million Tonnes Proven</small></span><span><strong>1.0</strong><small>Million Tonnes in Process</small></span></div><div class="operating-flow"><b>Mining</b><i>→</i><b>Haulage</b><i>→</i><b>Crushing</b><i>→</i><b>Beneficiation</b><i>→</i><b>Dispatch</b></div></div></article>
+          <article class="company-card reveal"><div class="company-main"><span class="company-number">D</span><div><p>Manufacturing · Projects</p><h3>Jai Kapees Infracon Pvt Ltd</h3></div></div><div class="company-details"><p>Jai Kapees Associates specializes in pre-engineered buildings, roofing solutions, structural products and allied infrastructure materials.</p><ul class="wide-list"><li>Pre-engineered buildings</li><li>Roofing & cladding solutions</li><li>Structural products</li><li>Accessories</li><li>Fasteners & fixings</li><li>End-to-end solutions</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section leadership-section" id="leadership">
+      <div class="container">
+        <p class="section-label reveal">05 / Leadership & vision</p>
+        <div class="vision-layout reveal">
+          <div><p class="vision-kicker">Founder & industrial vision</p><h2>Sri Chandresh<br>Thakkar</h2></div>
+          <p>Established the mining enterprise after building extensive field experience across manganese, iron ore, coal and quartzite projects. The group later expanded into mineral resources, infrastructure development and manufacturing.</p>
+        </div>
+        <div class="vision-band reveal"><span>Our vision</span><strong>To empower India through responsible mineral utilization, efficient beneficiation and long-term industrial value creation.</strong></div>
+        <div class="timeline" aria-label="Group journey">
+          <article><strong>2016</strong><span>Group foundation</span></article><article><strong>2016</strong><span>Mining enterprise</span></article><article><strong>2020</strong><span>Minerals & Resources</span></article><article><strong>2020</strong><span>Developers company</span></article><article><strong>2024</strong><span>Mining consultant team</span></article>
+        </div>
+        <div class="leadership-grid">
+          <article class="leader reveal"><span>01</span><h3>Mr. Sudhir Kumar</h3><p>Vice President – Projects</p><small>Retired General Manager, SAIL</small></article>
+          <article class="leader reveal"><span>02</span><h3>Mr. P. Ram Mohan Rao (Retd.)</h3><p>Consultant</p><small>Government & forest clearances</small></article>
+          <article class="leader reveal"><span>03</span><h3>Dr. Pundarika Rao</h3><p>Geologist</p><small>Full-time mining consultant</small></article>
+          <article class="leader reveal"><span>04</span><h3>Mr. Sudam Charan Behera</h3><p>Mine Manager</p><small>Open-cast & surface mining</small></article>
+          <article class="leader reveal"><span>05</span><h3>Sri Nitai Bhattacharya</h3><p>Accounts & Finance Manager</p><small>36 years of experience</small></article>
+          <article class="leader reveal"><span>06</span><h3>Adv. Satu Barui</h3><p>Legal Advisor</p><small>Statutory & business matters</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section financial-section">
+      <div class="container financial-layout">
+        <div class="reveal"><p class="section-label">06 / Financial strength</p><h2>Growth backed<br>by <em>execution.</em></h2><p>Indicative balance sheets are ready and available for presentation upon request.</p></div>
+        <div class="financial-grid reveal"><article><small>Past investment</small><strong>₹25.0 Cr</strong></article><article><small>Present turnover</small><strong>₹120.0 Cr</strong></article><article><small>Present growth</small><strong>20%</strong><span>Minimum YOY</span></article><article><small>Last 3 years</small><strong>₹250.0 Cr</strong></article><article><small>Future investment plan</small><strong>₹200+ Cr</strong><span>Next 2 years</span></article></div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal"><div><p class="section-label">07 / Projects done</p><h2>Integrated mining<br><em>& processing operations.</em></h2></div><p>Mining · Beneficiation · Material Handling<br>Excavation · Material movement · On-site processing</p></div>
+        <div class="project-gallery">
+          <button class="project-tile project-wide reveal" data-title="Site Development & Excavation" data-caption="Mine development and excavation support." type="button"><img src="assets/hero-mine.jpg" alt="Open-pit mine with excavators and haul trucks"><span><small>01</small>Site Development & Excavation</span></button>
+          <button class="project-tile reveal" data-title="Ore Stockyard & Grading" data-caption="Ore grading and organized stockyard operations." type="button"><img src="assets/mine-ore.jpg" alt="Mining machinery in a large open-pit ore site"><span><small>02</small>Ore Stockyard & Grading</span></button>
+          <button class="project-tile reveal" data-title="Beneficiation & Loading" data-caption="Quality improvement and loading operations." type="button"><img src="assets/quarry.jpg" alt="Excavator operating in a stone quarry"><span><small>03</small>Beneficiation & Loading</span></button>
+          <button class="project-tile reveal" data-title="Screening Plant Installation" data-caption="Integrated crushing and screening support." type="button"><img src="assets/excavator.jpg" alt="Heavy excavator used for mining and site development"><span><small>04</small>Screening Plant Installation</span></button>
+          <button class="project-tile project-wide reveal" data-title="Integrated Processing Line" data-caption="Conveying, crushing, screening and material dispatch." type="button"><img src="assets/mine-open.jpg" alt="Large open-pit mining operation"><span><small>05</small>Integrated Processing Line</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" id="careers">
+      <div class="container careers-layout">
+        <div class="reveal"><p class="section-label">08 / Careers</p><h2>Build your future<br>with <em>Naarayani.</em></h2><p>Be part of a team building industrial strength through innovation, expertise and commitment.</p></div>
+        <form class="career-form reveal" id="career-form">
+          <div class="form-row"><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label></div>
+          <div class="form-row"><label>Phone number<input name="phone" type="tel" required></label><label>Area of interest<select name="interest" required><option value="">Select area</option><option>Mining</option><option>Beneficiation</option><option>Infrastructure</option><option>Manufacturing</option><option>Finance & Accounts</option><option>Legal & Compliance</option></select></label></div>
+          <div class="form-row"><label>Experience<select name="experience"><option>Entry level</option><option>1–3 years</option><option>4–7 years</option><option>8+ years</option></select></label><label>Resume / CV<input name="resume" type="file" accept=".pdf,.doc,.docx"></label></div>
+          <label>Short introduction<textarea name="message" rows="4" required></textarea></label>
+          <button class="button button-gold" type="submit">Submit Application <span>→</span></button><p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy reveal"><p class="section-label">09 / Contact</p><h2>Let's build<br><em>what's next.</em></h2><p>We are always ready to connect with you. For inquiries, collaborations or business opportunities, feel free to reach out.</p></div>
+        <div class="contact-details reveal">
+          <article><span>Corporate office</span><p>D.No. 54-11-41/2, Flat No. 201, Reddy Gari House, Krishna College, Maddilapalem, Visakhapatnam - 530022, Andhra Pradesh, India.</p><a href="tel:+919346479486">+91 93464 79486</a><a href="mailto:naarayanigroup@gmail.com">naarayanigroup@gmail.com</a><a class="directions" href="https://www.google.com/maps/search/?api=1&query=Maddilapalem+Visakhapatnam+530022" target="_blank" rel="noreferrer">Get directions ↗</a></article>
+          <article><span>Jai Kapees Infracon plant</span><p>B-Block, Plot No. B9 & B10, Auto Nagar, Gajuwaka, Andhra Pradesh - 530012, India.</p><a href="tel:+919346479486">+91 93464 79486</a><a href="mailto:naarayanigroup@gmail.com">naarayanigroup@gmail.com</a><a class="directions" href="https://www.google.com/maps/search/?api=1&query=Auto+Nagar+Gajuwaka+Andhra+Pradesh+530012" target="_blank" rel="noreferrer">Get directions ↗</a></article>
+        </div>
+        <form class="contact-form reveal" id="contact-form">
+          <div class="form-row"><label>Your name<input name="name" required></label><label>Company name<input name="company"></label></div>
+          <div class="form-row"><label>Phone number<input name="phone" type="tel" required></label><label>Email address<input name="email" type="email" required></label></div>
+          <label>Requirement<input name="requirement" required></label><label>Your message<textarea name="message" rows="4" required></textarea></label>
+          <button class="button button-gold" type="submit">Send Message <span>→</span></button><p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main"><div><a class="brand" href="#home"><span class="brand-mark">NG</span><span><strong>NAARAYANI</strong><small>GROUP</small></span></a><p>Engineering Excellence. Building the Future.</p></div><div><span>Explore</span><a href="#about">About Us</a><a href="#businesses">Businesses</a><a href="#companies">Group Companies</a><a href="#careers">Careers</a></div><div><span>Contact</span><a href="mailto:naarayanigroup@gmail.com">naarayanigroup@gmail.com</a><a href="tel:+919346479486">+91 93464 79486</a><a href="https://www.naarayanigroup.com" target="_blank" rel="noreferrer">www.naarayanigroup.com</a></div></div>
+    <div class="container footer-bottom"><span>© 2024 Naarayani Group. All Rights Reserved.</span><div><b>QUALITY ASSURANCE</b><b>SAFETY FIRST</b><b>SUSTAINABLE GROWTH</b></div></div>
+  </footer>
+  <button class="back-top" type="button" aria-label="Back to top">↑</button>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-hidden="true"><button type="button" class="lightbox-close" aria-label="Close">×</button><img alt=""><div><h3></h3><p></p></div></div>
+  <script src="script.js"></script>
+</body>
 </html>
