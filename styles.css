@@ -334,6 +334,10 @@
   }
 }
 
+.hero{
+  overflow:hidden;
+}
+
 .brand-intro[hidden]{
   display:none;
 }
@@ -577,4 +581,55 @@
   .hiring-banner-button{
     width:min(280px,100%);
   }
+}
+
+
+/* Full-screen video brand intro */
+.brand-intro{
+  display:block;
+  background:#fff;
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  animation:none;
+  transition:opacity .25s ease,visibility .25s;
+}
+.brand-intro.is-leaving{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.intro-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  /* Preserve the video's original aspect ratio instead of cropping/zooming it. */
+  object-fit:contain;
+  object-position:center;
+  background:#fff;
+}
+.brand-intro::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:transparent;
+  pointer-events:none;
+}
+.brand-intro .intro-content{
+  z-index:1;
+  pointer-events:none;
+}
+.brand-intro .intro-logo,
+.brand-intro .intro-name,
+.brand-intro .intro-tagline,
+.brand-intro .intro-light{
+  display:none;
+}
+.brand-intro .intro-skip{
+  z-index:2;
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-intro{transition:none}
 }
